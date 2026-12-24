@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人类将才华埋葬在昨天 · 重读《1844手稿》：当智力脱离肉身 — 周子越</title>
+  <link rel="stylesheet" href="styles.css?v=20261203g" />
+</head>
+<body>
+  <canvas id="bg-stage-canvas" aria-hidden="true"></canvas>
+  <div class="progress-rule" aria-hidden="true"><i id="progress-fill"></i></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../" class="hub-back" aria-label="返回全部官网">← 全部官网</a>
+      <span class="doc-idx" id="page-code">01 / 13</span>
+      <span class="doc-sep">·</span>
+      <span class="doc-section" id="act-indicator">封面</span>
+    </div>
+    <div class="topbar-right">
+      <button class="bar-btn" id="timer-btn" title="点击开始/暂停计时，双击清零">
+        <i class="rec-dot"></i><span id="timer-display">00:00</span>
+      </button>
+      <button class="bar-btn" id="notes-btn" title="快捷键 N">讲稿 N</button>
+      <button class="bar-btn" id="overview-btn" title="快捷键 O">目录 O</button>
+      <button class="bar-btn" id="fs-btn" title="快捷键 F">全屏 F</button>
+    </div>
+  </header>
+
+  <main class="viewport">
+    <div class="stage">
+
+      <!-- ==================== 01 封面 ==================== -->
+      <section class="slide is-active" data-slide="1" data-act="封面" data-title="人类将才华埋葬在昨天">
+        <div class="slide-body cover-grid">
+          <div class="cover-copy">
+            <p class="folio">重读《1844年经济学哲学手稿》 · 周子越</p>
+            <h1 class="display-title">
+              人类将才华<br />
+              <span class="ink-red">埋葬在昨天</span>
+            </h1>
+            <p class="display-sub">—— 重读《1844 手稿》：当智力脱离肉身</p>
+            <div class="rule-h"></div>
+            <p class="cover-note">
+              从异化的哲学瑕疵与主客体倒置讲起，拆解锤子与矿镐、过去支配现在的死劳动底座、货币与智力的脱离，最后回到我今年从 MC 服务器到六个项目的真实经历。
+            </p>
+            <nav class="chapter-list">
+              <button data-goto="2"><b>01</b>异化与主客体倒置</button>
+              <button data-goto="3"><b>02</b>锤子 vs 矿镐</button>
+              <button data-goto="4"><b>03</b>私有财产与死劳动</button>
+              <button data-goto="5"><b>04</b>智力脱离肉身</button>
+              <button data-goto="6"><b>05</b>我的这一年</button>
+              <button data-goto="7"><b>06</b>六个作品现场</button>
+            </nav>
+          </div>
+          <div class="cover-exhibit">
+            <div class="exhibit-frame">
+              <div class="exhibit-bar">
+                <span>profile.thomasthzh.top · 点阵「T」</span>
+                <div class="seg-btns" id="cover-matrix-modes">
+                  <button class="is-active" data-mode="prism">棱镜</button>
+                  <button data-mode="orbit">星轨</button>
+                  <button data-mode="radar">雷达</button>
+                </div>
+              </div>
+              <canvas id="cover-t-canvas" class="t-canvas" width="360" height="360"></canvas>
+              <div class="exhibit-foot">
+                <span>演讲人：周子越</span>
+                <a href="https://profile.thomasthzh.top/" target="_blank" rel="noopener">profile.thomasthzh.top ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 02 第一：异化与主客体倒置（钢笔插画 + 极简逻辑） ==================== -->
+      <section class="slide" data-slide="2" data-act="一、异化" data-title="异化：从固定本质到主客体倒置">
+        <div class="slide-body">
+          <div class="hd tight">
+            <span class="num-tag">01</span>
+            <div>
+              <h2>异化：形而上学的小瑕疵，与主客体倒置</h2>
+            </div>
+          </div>
+
+          <div class="art-layout">
+            <figure class="art-frame">
+              <img src="photos/art-02-alienation.jpg" alt="主客体倒置插画" />
+            </figure>
+            <div class="art-logic">
+              <div class="logic-step">
+                <span class="ls-k">1844 小瑕疵</span>
+                <strong>动物（本能） vs 人（美的规律）</strong>
+                <small>预设静态本质 → 偏形而上学</small>
+              </div>
+              <div class="logic-arrow">↓ 1845 自我修正</div>
+              <div class="logic-step is-blue">
+                <span class="ls-k">动态定义</span>
+                <strong>“一切社会关系的总和”</strong>
+              </div>
+              <div class="logic-arrow">↓ 现实解剖核心</div>
+              <div class="logic-step is-red">
+                <span class="ls-k">主客体倒置</span>
+                <strong>造物脱离控制 → 反向奴役创造者</strong>
+              </div>
+              <div class="kw-4 compact-kw" id="alien-grid">
+                <button class="f-item is-active"><span>01</span><b>产品</b></button>
+                <button class="f-item"><span>02</span><b>过程</b></button>
+                <button class="f-item"><span>03</span><b>本质</b></button>
+                <button class="f-item"><span>04</span><b>人际内卷</b></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 03 第二：锤子 vs 矿镐（分屏插画 + 关键词） ==================== -->
+      <section class="slide" data-slide="3" data-act="二、为何反对异化" data-title="锤子 vs 矿镐：容错率与自主权">
+        <div class="slide-body">
+          <div class="hd tight">
+            <span class="num-tag">02</span>
+            <div>
+              <h2>为什么反对异化？—— 锤子 vs 矿镐</h2>
+            </div>
+          </div>
+
+          <div class="art-wide-stage">
+            <figure class="art-frame wide-art">
+              <img src="photos/art-03-hammer-minecart.jpg" alt="锤子与矿车矿镐对比插画" />
+            </figure>
+            <div class="dual-anchors">
+              <div class="anchor-box is-blue">
+                <span class="stamp stamp-blue">一把锤子</span>
+                <strong>随时挥舞 · 随时放下</strong>
+                <div class="mini-tags"><span>自主权</span><span>容错率</span><span>工具服务人</span></div>
+              </div>
+              <div class="anchor-box is-red">
+                <span class="stamp stamp-red">矿车与矿镐</span>
+                <strong>放不下矿镐 · 停下即失生存</strong>
+                <div class="mini-tags is-red"><span>规定时间表</span><span>过剩仍加班</span><span>工具威胁生存</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 04 第三：私有财产、个人占有与死劳动（钢笔插画 + 逻辑链） ==================== -->
+      <section class="slide" data-slide="4" data-act="三、私有财产与死劳动" data-title="私有财产、个人占有与过去支配现在">
+        <div class="slide-body">
+          <div class="hd tight">
+            <span class="num-tag">03</span>
+            <div>
+              <h2>私有财产、个人占有与「过去支配现在」</h2>
+            </div>
+          </div>
+
+          <div class="art-layout">
+            <figure class="art-frame">
+              <img src="photos/art-04-dead-labor.jpg?v=20261203h" alt="死劳动底座支配活劳动插画" />
+            </figure>
+            <div class="art-logic">
+              <div class="logic-step">
+                <span class="ls-k">澄清误解</span>
+                <strong>共产主义 ≠ 平均主义（普遍的忌妒）</strong>
+                <small>消灭资产阶级私有制 · 保留维持生活的个人占有</small>
+              </div>
+              <div class="logic-step is-blue">
+                <span class="ls-k">因果倒置（宗教类比）</span>
+                <strong>异化劳动 → 私有财产（后互为因果）</strong>
+                <small>不是先有上帝才愚昧，而是人投射力量造了上帝</small>
+              </div>
+              <div class="logic-step is-red">
+                <span class="ls-k">死劳动支配活劳动</span>
+                <strong>厂房 · 机器 · 互联网平台 · 算力集群</strong>
+                <small>过去永久支配现在 · 挤压的是你的时间、尊严和生活</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 05 第四：货币异化与智力脱离肉身（钢笔插画 + 逻辑链） ==================== -->
+      <section class="slide" data-slide="5" data-act="四、智力脱离肉身" data-title="当智力脱离肉身 & 货币的魔力">
+        <div class="slide-body">
+          <div class="hd tight">
+            <span class="num-tag">04</span>
+            <div>
+              <h2>需求与货币的异化：当智力脱离肉身</h2>
+            </div>
+          </div>
+
+          <div class="art-layout">
+            <figure class="art-frame">
+              <img src="photos/art-05-detached-mind.jpg" alt="智力脱离肉身流入算力高塔插画" />
+            </figure>
+            <div class="art-logic">
+              <div class="logic-step is-red">
+                <span class="ls-k">史上首次剧变</span>
+                <strong>智力脱离肉身：劳动要素 → 资本要素</strong>
+                <small>AI 一天走完一生 · 给人工智能供火电的两吨煤？</small>
+              </div>
+              <div class="logic-step">
+                <span class="ls-k">货币的普遍颠倒（1844 手稿）</span>
+                <strong>现实 → 观念 / 观念 → 现实</strong>
+                <small>缺钱让天才沦为空想 · 砸钱换取冠绝今古的智能</small>
+              </div>
+              <div class="logic-step is-blue">
+                <span class="ls-k">白领的处境</span>
+                <strong>白领 ≈ 按时雇佣的劳动力 ≈ 柴油</strong>
+                <small>“有形的神明” · “人尽可夫的娼妇”</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 06 第五：我的这一年（5 张实拍 + 极简锚点词） ==================== -->
+      <section class="slide" data-slide="6" data-act="五、我的这一年" data-title="AI 在变强，我也在成长">
+        <div class="slide-body">
+          <div class="hd tight">
+            <span class="num-tag">05</span>
+            <div>
+              <h2>AI 在变强，我也在成长 —— 然后恐慌来了</h2>
+            </div>
+          </div>
+
+          <div class="photo-timeline">
+            <figure class="pt-card">
+              <div class="pt-img"><img src="photos/mc-world.jpg" alt="MC 服务器世界" /></div>
+              <figcaption>
+                <span class="pt-time">年初</span>
+                <strong>搭起 MC 服务器</strong>
+              </figcaption>
+            </figure>
+
+            <figure class="pt-card">
+              <div class="pt-img"><img src="photos/datahack-2026.jpg" alt="CUHK DataHack 2026 黑客松" /></div>
+              <figcaption>
+                <span class="pt-time">三月</span>
+                <strong>本部打黑客松</strong>
+              </figcaption>
+            </figure>
+
+            <figure class="pt-card">
+              <div class="pt-img"><img src="photos/alice-beads.jpg" alt="爱丽丝拼豆" /></div>
+              <figcaption>
+                <span class="pt-time">五月</span>
+                <strong>管家 Agent 爱丽丝</strong>
+              </figcaption>
+            </figure>
+
+            <figure class="pt-card">
+              <div class="pt-img"><img src="photos/server-build.jpg" alt="自装服务器" /></div>
+              <figcaption>
+                <span class="pt-time">六月</span>
+                <strong>搓出自己的服务器</strong>
+              </figcaption>
+            </figure>
+
+            <figure class="pt-card">
+              <div class="pt-img"><img src="photos/workstation.jpg" alt="自己的工位" /></div>
+              <figcaption>
+                <span class="pt-time">七月</span>
+                <strong>帮老师做项目 · 拿到工位</strong>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="thesis-strip is-red-strip">
+            <strong>恐慌的来源：</strong>技术栈持续贬值 → 砸资金连搓六个项目追赶时代 → <strong>还能跟上多久？</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 07 作品 1/6：万点飞花 WebOS ==================== -->
+      <section class="slide" data-slide="7" data-act="作品 1/6 · WebOS" data-title="万点飞花 WebOS · 原官网视频">
+        <div class="slide-body project-full">
+          <div class="hd tight">
+            <span class="num-tag">P1</span>
+            <div class="hd-flex">
+              <div>
+                <h2>万点飞花 WebOS · 个人集群工作台</h2>
+                <p class="sub">从那台六月自己装起来的物理服务器出发，一路长成带云桌面、GitLab CI 与 Agent 的个人集群系统。</p>
+              </div>
+              <a class="site-pill" href="https://webos.thomasthzh.top/" target="_blank" rel="noopener">webos.thomasthzh.top ↗</a>
+            </div>
+          </div>
+          <div class="media-stage">
+            <div class="video-frame">
+              <video class="slide-video" controls muted loop playsinline preload="metadata" poster="https://webos.thomasthzh.top/showcase/film/hero-poster.webp">
+                <source src="https://webos.thomasthzh.top/showcase/film/hero-film.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="media-caption">
+              <span>原官网直连实录：<code>webos.thomasthzh.top/showcase/film/hero-film.mp4</code></span>
+              <span>为了跟上时代，一个项目叠着下一个项目。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 08 作品 2/6：SyncAction ==================== -->
+      <section class="slide" data-slide="8" data-act="作品 2/6 · SyncAction" data-title="SyncAction · 原官网 30s 视频">
+        <div class="slide-body project-full">
+          <div class="hd tight">
+            <span class="num-tag">P2</span>
+            <div class="hd-flex">
+              <div>
+                <h2>SyncAction · 跨浏览器实时协同工作空间</h2>
+                <p class="sub">在 Chrome 与 Edge 中共享同一个浏览现场，低延迟同步光标、滚动与操作。</p>
+              </div>
+              <a class="site-pill" href="https://syncaction.thomasthzh.top/" target="_blank" rel="noopener">syncaction.thomasthzh.top ↗</a>
+            </div>
+          </div>
+          <div class="media-stage">
+            <div class="video-frame">
+              <video class="slide-video" controls muted loop playsinline preload="metadata" poster="https://syncaction.thomasthzh.top/assets/syncaction-film-v6-poster.webp">
+                <source src="https://syncaction.thomasthzh.top/assets/syncaction-film-v6-30s.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="media-caption">
+              <span>原官网直连实录：<code>syncaction.thomasthzh.top/assets/syncaction-film-v6-30s.mp4</code></span>
+              <span>三个月的紧追慢赶，每一个功能都在对抗技术栈贬值。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 09 作品 3/6：LightLaunchpad（原官网 22s 60fps 宣传影片） ==================== -->
+      <section class="slide" data-slide="9" data-act="作品 3/6 · LightLaunchpad" data-title="LightLaunchpad · 22s 宣传影片">
+        <div class="slide-body project-full">
+          <div class="hd tight">
+            <span class="num-tag">P3</span>
+            <div class="hd-flex">
+              <div>
+                <h2>LightLaunchpad · Windows 原生轻量启动台</h2>
+                <p class="sub">单文件 4.03 MB 原生 C++ 效率中枢（液态玻璃聚焦、剪贴板、F3 贴图、连点器、热力图）；直迁原官网 22 秒 60fps 宣传影片。</p>
+              </div>
+              <div class="hd-actions">
+                <div class="seg-btns" id="llp-mode-btns">
+                  <button class="is-active" data-llp="live">22s 宣传影片</button>
+                  <button data-llp="shots">实机截图集</button>
+                </div>
+                <a class="site-pill" href="https://lightlaunchpad.thomasthzh.top/" target="_blank" rel="noopener">lightlaunchpad.thomasthzh.top ↗</a>
+              </div>
+            </div>
+          </div>
+          <div class="media-stage">
+            <div class="cinema-frame" id="llp-live-wrap">
+              <canvas id="hero-film-canvas" aria-label="LightLaunchpad 英雄镜头宣传影片"></canvas>
+              <div class="film-progress" aria-hidden="true">
+                <div id="film-progress-fill" class="film-progress-fill"></div>
+              </div>
+              <div class="film-hud">
+                <div class="film-chapters" role="tablist" aria-label="影片章节">
+                  <button type="button" class="film-chapter is-active">01 · Alt+D</button>
+                  <button type="button" class="film-chapter">02 · 开发微工具</button>
+                  <button type="button" class="film-chapter">03 · F3 屏幕贴图</button>
+                  <button type="button" class="film-chapter">04 · 液态取色</button>
+                  <button type="button" class="film-chapter">05 · 连点器套件</button>
+                  <button type="button" class="film-chapter">06 · 多维热力图</button>
+                  <button type="button" class="film-chapter">07 · 4.03 MB</button>
+                </div>
+                <div class="film-controls">
+                  <span id="film-timecode" class="timecode">0.0s / 22.0s</span>
+                  <button id="film-play" type="button" class="hud-btn">暂停</button>
+                  <button id="film-mute" type="button" class="hud-btn">开启音效</button>
+                  <button id="film-replay" type="button" class="hud-btn">重播</button>
+                </div>
+              </div>
+            </div>
+            <div class="shots-grid" id="llp-shots-wrap" hidden>
+              <figure><img src="https://lightlaunchpad.thomasthzh.top/assets/clipboard-overlay.png" alt="剪贴板浮层" /><figcaption>剪贴板浮层</figcaption></figure>
+              <figure><img src="https://lightlaunchpad.thomasthzh.top/assets/settings-glass.png" alt="玻璃态设置" /><figcaption>玻璃态设置</figcaption></figure>
+              <figure><img src="https://lightlaunchpad.thomasthzh.top/assets/settings-hotwords.png" alt="热词检索" /><figcaption>热词检索</figcaption></figure>
+              <figure><img src="https://lightlaunchpad.thomasthzh.top/assets/settings-stats.png" alt="统计面板" /><figcaption>统计面板</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 10 作品 4/6：尼龙资料站 & 爱丽丝 ==================== -->
+      <section class="slide" data-slide="10" data-act="作品 4/6 · 尼龙资料站" data-title="尼龙资料站 & 爱丽丝">
+        <div class="slide-body project-full">
+          <div class="hd tight">
+            <span class="num-tag">P4</span>
+            <div class="hd-flex">
+              <div>
+                <h2>尼龙资料站 &amp; 管家 Agent「爱丽丝」</h2>
+                <p class="sub">从五月搓出自己的管家 Agent，到重构为四工具循环每天自动审核校园资料站。</p>
+              </div>
+              <a class="site-pill" href="https://nylon.thomasthzh.top/" target="_blank" rel="noopener">nylon.thomasthzh.top ↗</a>
+            </div>
+          </div>
+          <div class="nylon-full-grid">
+            <div class="nylon-visual">
+              <img class="nylon-masthead" src="https://nylon.thomasthzh.top/static/shell/img/daily-masthead.1a75184d5e8d.webp" alt="尼龙资料站主图" />
+              <div class="nylon-alice-card">
+                <img src="https://nylon.thomasthzh.top/static/shell/img/alice-hd.49c96da62b0b.webp" alt="爱丽丝立绘" />
+                <div>
+                  <h4>爱丽丝 · 四工具审核闭环</h4>
+                  <p><code>magpie</code> 路由百家饭 + <code>pi-ai</code> 均输平准 + <code>pi-agent-core</code> 心脏，渐进式披露维持短时记忆，每天审核资料站事务。</p>
+                </div>
+              </div>
+            </div>
+            <div class="paper-panel">
+              <div class="panel-label">架构与实物</div>
+              <div class="alice-pipe vertical">
+                <div><b>magpie</b><small>多渠道模型路由</small></div>
+                <i>↓</i>
+                <div><b>pi-ai</b><small>均输平准与成本控制</small></div>
+                <i>↓</i>
+                <div class="is-hi"><b>pi-agent-core</b><small>爱丽丝心脏 · 短时记忆</small></div>
+                <i>↓</i>
+                <div><b>4 Tools Loop</b><small>每日自动审核</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 11 作品 5/6：陈 sir 地壶球课堂 ==================== -->
+      <section class="slide" data-slide="11" data-act="作品 5/6 · 地壶球课堂" data-title="陈sir 地壶球课堂 · class.chensirsport.cn">
+        <div class="slide-body project-full">
+          <div class="hd tight">
+            <span class="num-tag">P5</span>
+            <div class="hd-flex">
+              <div>
+                <h2>陈 sir 地壶球课堂 · 帮老师落地的真实项目</h2>
+                <p class="sub">七月接下 panel / class / test 整套课堂系统，换来了自己的工位，也开启了持续加码的节奏。</p>
+              </div>
+              <a class="site-pill" href="https://class.chensirsport.cn/" target="_blank" rel="noopener">class.chensirsport.cn ↗</a>
+            </div>
+          </div>
+          <div class="split-2">
+            <div class="demo-box curling-box">
+              <div class="rink-wrap">
+                <div class="rink-house">
+                  <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
+                  <b class="stone s1"></b><b class="stone s2"></b><b class="stone s3"></b>
+                </div>
+                <div class="rink-info">
+                  <img class="course-mark" src="https://class.chensirsport.cn/assets/course-mark.png" alt="陈sir地壶球标识" />
+                  <div class="kv"><span>模块</span><b>panel · class · test</b></div>
+                  <div class="kv"><span>规则</span><b>持续封堵课堂小花招</b></div>
+                  <button class="ink-btn" id="curling-throw-btn">模拟投掷一次 ↻</button>
+                </div>
+              </div>
+            </div>
+            <div class="paper-panel">
+              <div class="panel-label">工位现场</div>
+              <img class="side-photo" src="photos/workstation.jpg" alt="工位实拍" />
+              <p class="bottom-line">从帮老师做项目、拿到工位，到不断投入资金与算力追赶时代——<strong>但是，这又能跟上多久呢？</strong></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 12 作品 6/6：个人主页 ==================== -->
+      <section class="slide" data-slide="12" data-act="作品 6/6 · 个人主页" data-title="个人主页 · profile.thomasthzh.top">
+        <div class="slide-body project-full">
+          <div class="hd tight">
+            <span class="num-tag">P6</span>
+            <div class="hd-flex">
+              <div>
+                <h2>个人主页 · 把这一年的作品收进同一张目录</h2>
+                <p class="sub">整套 PPT 的背景流光线条与 15×15 点阵「T」，直接迁移自个人主页源码。</p>
+              </div>
+              <a class="site-pill" href="https://profile.thomasthzh.top/" target="_blank" rel="noopener">profile.thomasthzh.top ↗</a>
+            </div>
+          </div>
+          <div class="profile-full-grid">
+            <div class="exhibit-frame">
+              <div class="exhibit-bar">
+                <span>60fps 15×15 交互点阵「T」</span>
+                <div class="seg-btns" id="p6-matrix-modes">
+                  <button class="is-active" data-mode="prism">棱镜</button>
+                  <button data-mode="orbit">星轨</button>
+                  <button data-mode="radar">雷达</button>
+                </div>
+              </div>
+              <canvas id="mini-t-canvas" class="t-canvas" width="340" height="340"></canvas>
+            </div>
+            <div class="paper-panel">
+              <div class="panel-label">紧追慢赶的三个月之后</div>
+              <ul class="plain-list">
+                <li>六个线上系统全部跑在自己的机器与云端集群上，一个接一个落地。</li>
+                <li>花掉大量资金和精力，拼命对抗技术贬值，想证明自己还没被时代甩下。</li>
+                <li><strong>但是，这又能跟上多久呢？</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 13 压轴收尾：MC 的落幕 ==================== -->
+      <section class="slide" data-slide="13" data-act="尾声 · MC的落幕" data-title="曲终人不见，江上数峰青">
+        <div class="slide-body finale-mc">
+          <div class="finale-left">
+            <p class="folio">尾声 · 三个月紧追慢赶之后</p>
+            <p class="finale-ask">
+              我那个玩 MC 的朋友问我：<br />
+              <strong>“我们的 MC 服务器，是如何落幕的呢？”</strong>
+            </p>
+            <h2 class="poem-line">
+              曲终人不见，<br />
+              <span class="ink-blue">江上数峰青。</span>
+            </h2>
+            <div class="rule-h"></div>
+            <div class="end-links left">
+              <a href="https://webos.thomasthzh.top/" target="_blank" rel="noopener">webos ↗</a>
+              <a href="https://syncaction.thomasthzh.top/" target="_blank" rel="noopener">syncaction ↗</a>
+              <a href="https://lightlaunchpad.thomasthzh.top/" target="_blank" rel="noopener">lightlaunchpad ↗</a>
+              <a href="https://nylon.thomasthzh.top/" target="_blank" rel="noopener">nylon ↗</a>
+              <a href="https://class.chensirsport.cn/" target="_blank" rel="noopener">chensirsport ↗</a>
+              <a href="https://profile.thomasthzh.top/" target="_blank" rel="noopener">profile ↗</a>
+            </div>
+            <div class="end-foot">
+              <span>周子越 · 谢谢大家</span>
+              <button class="bar-btn" data-goto="1">回到封面 ↺</button>
+            </div>
+          </div>
+          <div class="finale-right">
+            <figure class="mc-ending-frame">
+              <img src="photos/mc-ending.png" alt="微信群：MC的落幕" />
+              <figcaption>微信群聊记录 · 「MC 的落幕」</figcaption>
+            </figure>
+            <figure class="mc-world-echo">
+              <img src="photos/mc-world.jpg" alt="曾经一起玩过的 MC 服务器" />
+              <figcaption>年初搭起服务器时的那片风景</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="bottombar">
+    <div class="nav-group">
+      <button class="bar-btn" id="prev-btn">← 上一页</button>
+      <span class="counter"><b id="cur-num">01</b> / <span id="tot-num">13</span></span>
+      <button class="bar-btn" id="next-btn">下一页 →</button>
+    </div>
+    <div class="dots" id="dot-nav"></div>
+    <div class="hint">← → / 空格 翻页 · N 讲稿</div>
+  </footer>
+
+  <aside class="notes-drawer" id="notes-drawer" aria-hidden="true">
+    <div class="drawer-hd">
+      <strong id="notes-slide-title">01 · 封面</strong>
+      <button class="x-btn" id="notes-close">×</button>
+    </div>
+    <div class="drawer-body" id="notes-body"></div>
+  </aside>
+
+  <div class="overview-modal" id="overview-modal" aria-hidden="true">
+    <div class="overview-sheet">
+      <div class="drawer-hd">
+        <strong>全部 13 页目录</strong>
+        <button class="x-btn" id="overview-close">×</button>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+    </div>
+  </div>
+
+  <script src="app.js?v=20261203g"></script>
+  <script src="lightlaunchpad-film.js?v=20261203g"></script>
+</body>
+</html>

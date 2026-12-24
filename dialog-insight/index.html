@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dialog Insight · 对话洞察工作台（纯合成交互演示）</title>
+  <meta name="description" content="Dialog Insight 公开架构演示页：100% 合成虚构会话时间线、只读采集/云暂停切换、$6.00 日硬预算上限模拟、DPAPI 保护徽章与命名管道 CLI 命令。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181614'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23f59e0b'%3EDI%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="hub-back" href="../">← 全部官网</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <div class="brand">
+          <span class="brand-mark mono">DI</span>
+          <span>Dialog Insight</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="dpapi-pill mono">DPAPI Sealed · AES-GCM</span>
+        <span class="syn-pill mono">100% Synthetic Demo</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="kicker mono">EDITORIAL GRAPHITE · PRIVACY FIRST</span>
+        <h1>对话洞察工作台<br /><span class="accent">事实、推测与预算边界并置</span></h1>
+        <p class="lead">
+          Windows 本机桌面助手概念与公开架构展示。严格区分<strong>事实原话、模型推测与待观察后续</strong>，
+          仅跟进用户显式选定的会话目标；在云端暂停时持续保留只读采集，并以 <strong>$6.00 / 日</strong>硬上限约束调用成本。
+        </p>
+      </div>
+
+      <div class="privacy-card">
+        <div class="privacy-row">
+          <span class="shield-icon mono" aria-hidden="true">LOCK</span>
+          <div>
+            <strong>DPAPI 本机凭据密封</strong>
+            <p>密钥由当前 Windows 用户 DPAPI 保护；应用正文、档案与任务载荷经 AES-GCM 加密保存。本页零真实数据、零真实截图。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Controls Strip: Collect/Pause + $6.00 Daily Budget Cap -->
+    <section class="gates-grid" aria-label="采集状态与每日预算门控">
+      <article class="gate-card">
+        <div class="gate-head">
+          <div>
+            <span class="kicker mono">COLLECTION &amp; CLOUD GATE</span>
+            <h2>采集与云分析状态切换</h2>
+          </div>
+          <span class="state-badge mono" id="cloud-state-badge">CLOUD: PAUSED</span>
+        </div>
+
+        <div class="mode-toggle" role="group" aria-label="采集与云分析模式">
+          <button type="button" class="gate-btn is-active" id="btn-readonly" data-cloud="paused">只读采集（云分析暂停）</button>
+          <button type="button" class="gate-btn" id="btn-resume" data-cloud="active">恢复云分析（受预算约束）</button>
+        </div>
+
+        <div class="gate-telemetry mono">
+          <div><span>采集线程</span><strong id="tel-ingest">ALIVE · 1.2s</strong></div>
+          <div><span>云端任务队列</span><strong id="tel-queue">3 待处理（暂停保留）</strong></div>
+          <div><span>原库写入</span><strong>FORBIDDEN (RO)</strong></div>
+        </div>
+      </article>
+
+      <article class="gate-card">
+        <div class="gate-head">
+          <div>
+            <span class="kicker mono">HARD DAILY BUDGET CAP</span>
+            <h2>每日硬上限模拟 ($6.00 / 日)</h2>
+          </div>
+          <span class="budget-readout mono" id="budget-readout">$2.45 / $6.00</span>
+        </div>
+
+        <div class="budget-bar-wrap">
+          <div class="budget-track">
+            <div class="budget-fill" id="budget-fill" style="width: 40.8%"></div>
+          </div>
+          <input id="budget-slider" type="range" min="0" max="6" step="0.05" value="2.45" aria-label="模拟今日已用预算（美元）" />
+          <div class="budget-scale mono">
+            <span>$0.00</span><span>$3.00</span><span>$4.80 (预警)</span><span>$6.00 (硬锁)</span>
+          </div>
+        </div>
+
+        <p class="budget-note" id="budget-note">
+          已知与未知预留费用均计入上限；重试与重启不会自动抬高额度，触达 $6.00 后自动保持仅采集。
+        </p>
+      </article>
+    </section>
+
+    <!-- Pure Synthetic Multi-Thread Explorer -->
+    <section class="workbench" aria-label="纯合成多会话洞察工作台">
+      <div class="wb-head">
+        <span class="mono wb-title">SYNTHETIC WORKBENCH · 虚构示例会话</span>
+        <span class="mono wb-sub">NO REAL CONTACTS / NO REAL SCREENSHOTS</span>
+      </div>
+
+      <div class="wb-grid">
+        <aside class="thread-list" aria-label="会话列表">
+          <button type="button" class="thread-btn is-active" data-thread="alpha">
+            <div class="th-top">
+              <strong>Project Alpha</strong>
+              <span class="th-pill mono">群聊</span>
+            </div>
+            <span class="th-preview">本周交付边界与验收窗口确认</span>
+            <span class="th-meta mono">3 条合成消息 · 已关注</span>
+          </button>
+
+          <button type="button" class="thread-btn" data-thread="trip">
+            <div class="th-top">
+              <strong>Weekend Trip</strong>
+              <span class="th-pill mono">私聊</span>
+            </div>
+            <span class="th-preview">周六高铁班次与集合地点协调</span>
+            <span class="th-meta mono">3 条合成消息 · 已关注</span>
+          </button>
+
+          <button type="button" class="thread-btn" data-thread="design">
+            <div class="th-top">
+              <strong>Design Review</strong>
+              <span class="th-pill mono">群聊</span>
+            </div>
+            <span class="th-preview">深色模式对比度与留白取舍</span>
+            <span class="th-meta mono">3 条合成消息 · 已关注</span>
+          </button>
+        </aside>
+
+        <div class="timeline-pane">
+          <div class="pane-label mono" id="active-thread-label">THREAD: Project Alpha (SYNTHETIC)</div>
+          <div class="messages" id="messages-list"></div>
+        </div>
+
+        <aside class="insight-pane" aria-label="结构化洞察摘要">
+          <div class="pane-label mono">STRUCTURED INSIGHT</div>
+          <div class="insight-block">
+            <span class="tag-fact mono">事实 FACT</span>
+            <p id="insight-fact"></p>
+          </div>
+          <div class="insight-block">
+            <span class="tag-infer mono">推测 HYPOTHESIS</span>
+            <p id="insight-infer"></p>
+          </div>
+          <div class="insight-block">
+            <span class="tag-watch mono">待观察 OBSERVE</span>
+            <p id="insight-watch"></p>
+          </div>
+          <div class="insight-boundary mono" id="insight-boundary">
+            克制输出：默认不自动生成参考回复；绝不自动填入或发送。
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Local Named-Pipe CLI Snippets -->
+    <section class="cli-card" aria-label="本机命名管道 CLI 控制命令">
+      <div class="cli-head">
+        <div>
+          <span class="kicker mono">AUTHENTICATED NAMED PIPE CLI</span>
+          <h2>本机后台控制片段（仅返回状态元数据）</h2>
+        </div>
+        <button type="button" class="copy-btn mono" id="copy-cli-btn">复制命令</button>
+      </div>
+
+      <div class="cli-tabs" role="tablist" aria-label="CLI 子命令">
+        <button type="button" class="cli-tab is-active" role="tab" aria-selected="true" data-cmd="status">status</button>
+        <button type="button" class="cli-tab" role="tab" aria-selected="false" data-cmd="pause_cloud">pause_cloud</button>
+        <button type="button" class="cli-tab" role="tab" aria-selected="false" data-cmd="resume_cloud">resume_cloud</button>
+        <button type="button" class="cli-tab" role="tab" aria-selected="false" data-cmd="shutdown">shutdown</button>
+      </div>
+
+      <div class="cli-split">
+        <pre class="cli-code mono" id="cli-snippet"></pre>
+        <pre class="cli-out mono" id="cli-output"></pre>
+      </div>
+
+      <p class="cli-note">
+        认证命名管道不提供任何聊天正文读取或凭据导出接口；所有示例输出均为前端合成 JSON。
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="../">← 返回 THZH GitHub Pages 统一门户</a>
+      <span class="mono">Private Source · 100% Synthetic Explorer · Zero Screenshots · Zero CDN</span>
+    </div>
+  </footer>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite" hidden>已复制命令</div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

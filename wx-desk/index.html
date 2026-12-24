@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WxDesk · 微信桌面协同与本地 MCP 检视器</title>
+  <meta name="description" content="WxDesk 公开架构与交互式本地 MCP 检视器：单文件 Go + WebView2 + 只读 SQLite + JSON-RPC 2.0 标准 MCP 接口模拟演示。" />
+  <link rel="icon" type="image/png" href="./assets/wxdesk-256.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="hub-back" href="../">← 全部官网</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <div class="brand">
+          <img class="brand-icon" src="./assets/wxdesk-256.png" alt="WxDesk 图标" />
+          <span>WxDesk</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="status-pill mono">Private Source · Local-Only Sandbox</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="kicker mono">LOCAL DESKTOP WORKBENCH · EMERALD SIGNAL</span>
+        <h1>微信桌面协同<br /><span class="accent">与标准 MCP 接口</span></h1>
+        <p class="lead">
+          采用轻量单文件 <strong>Go + Windows WebView2 + SQLite 只读查询 + 双模标准 MCP</strong> 架构。
+          通过 <code>ReadDirectoryChangesW</code> 监听本机 <code>-wal</code> 变更实现实时推送，
+          同时以 <strong>stdio</strong> 与仅绑定回环地址的 <strong>Streamable HTTP</strong> 暴露工具给外部 Agent。
+        </p>
+        <div class="hero-meta mono">
+          <span>TRANSPORT: stdio / 127.0.0.1:18766/mcp</span>
+          <span>BOUNDARY: 严格只读 · 零注入</span>
+          <span>AUTH: DPAPI + Bearer Token</span>
+        </div>
+      </div>
+
+      <div class="hero-badge-card">
+        <img src="./assets/wxdesk-256.png" alt="WxDesk 原生应用图标" />
+        <div class="badge-stats mono">
+          <div><strong>RO</strong><span>SQLite 查询模式</span></div>
+          <div><strong>HITL</strong><span>草稿人工审核</span></div>
+          <div><strong>0</strong><span>云端中继节点</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="inspector" aria-label="交互式本地 MCP 检视器">
+      <div class="inspector-bar">
+        <div class="bar-title">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <strong class="mono">MCP JSON-RPC 2.0 INSPECTOR</strong>
+          <span class="syn-tag mono">SYNTHETIC PAYLOAD</span>
+        </div>
+
+        <div class="bar-controls">
+          <label class="hitl-toggle" for="hitl-checkbox">
+            <input type="checkbox" id="hitl-checkbox" checked />
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-text">人工审核门控 (HITL)</span>
+          </label>
+
+          <button type="button" class="run-btn" id="run-rpc-btn">▶ 模拟调用</button>
+        </div>
+      </div>
+
+      <div class="inspector-grid">
+        <!-- Tool List -->
+        <aside class="tool-rail" aria-label="MCP 工具列表">
+          <div class="rail-label mono">TOOLS / REGISTERED (DEMO)</div>
+          <button type="button" class="tool-item is-active" data-tool="list_chats">
+            <div class="tool-top">
+              <strong class="mono">list_chats</strong>
+              <span class="tool-mode mono">READ</span>
+            </div>
+            <span class="tool-desc">列出本地已关注会话及合成标识</span>
+          </button>
+
+          <button type="button" class="tool-item" data-tool="get_context">
+            <div class="tool-top">
+              <strong class="mono">get_context</strong>
+              <span class="tool-mode mono">READ</span>
+            </div>
+            <span class="tool-desc">拉取指定消息前后有界上下文窗口</span>
+          </button>
+
+          <button type="button" class="tool-item" data-tool="compose_draft">
+            <div class="tool-top">
+              <strong class="mono">compose_draft</strong>
+              <span class="tool-mode tool-mode-gated mono">HITL</span>
+            </div>
+            <span class="tool-desc">生成待审阅草稿，默认不直接发送</span>
+          </button>
+
+          <button type="button" class="tool-item" data-tool="health_check">
+            <div class="tool-top">
+              <strong class="mono">health_check</strong>
+              <span class="tool-mode mono">SYS</span>
+            </div>
+            <span class="tool-desc">核对监听线程、只读句柄与授权状态</span>
+          </button>
+
+          <div class="rail-note">
+            所有会话 ID、姓名与消息文本均为前端合成占位符（<code>chat_syn_*</code>），不连接任何本地数据库或真实账号。
+          </div>
+        </aside>
+
+        <!-- JSON-RPC Split -->
+        <div class="rpc-panes">
+          <div class="pane">
+            <div class="pane-head">
+              <span class="mono">REQUEST · tools/call</span>
+              <button type="button" class="copy-btn mono" data-copy="req">复制</button>
+            </div>
+            <pre class="code-box mono" id="rpc-request" tabindex="0"></pre>
+          </div>
+
+          <div class="pane">
+            <div class="pane-head">
+              <span class="mono">RESPONSE · <em id="rpc-status-text">200 OK · 14 ms</em></span>
+              <button type="button" class="copy-btn mono" data-copy="res">复制</button>
+            </div>
+            <pre class="code-box mono" id="rpc-response" tabindex="0"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="audit-strip mono" id="audit-strip" aria-live="polite">
+        [audit] seq=1041 method=tools/call tool=list_chats hitl=REQUIRED sandbox=LOCAL_SYNTHETIC
+      </div>
+    </section>
+
+    <section class="arch-grid" aria-label="架构特性">
+      <article class="arch-card">
+        <span class="card-idx mono">01 · READ-ONLY ENGINE</span>
+        <h3>严格只读与实时 WAL 监听</h3>
+        <p>仅以只读句柄读取本地授权分库，利用 Windows <code>ReadDirectoryChangesW</code> 捕获 <code>-wal</code> 变更并经 SSE 推送，绝不写入微信原库或注入目标进程。</p>
+      </article>
+
+      <article class="arch-card">
+        <span class="card-idx mono">02 · LOCAL SANDBOX</span>
+        <h3>DPAPI 与仅回环传输边界</h3>
+        <p>本地凭据由当前 Windows 用户 DPAPI 密封保护。MCP 推荐走 <code>stdio</code>；Streamable HTTP 仅监听 <code>127.0.0.1</code> 并强制 Bearer Token 校验。</p>
+      </article>
+
+      <article class="arch-card">
+        <span class="card-idx mono">03 · HUMAN-IN-THE-LOOP</span>
+        <h3>人工确认与回执校验</h3>
+        <p>敏感外发类操作默认处于预览门控（<code>preview: true</code>），只有在人工确认目标与草稿内容后才进入原生 UI 发送队列，并核对本地落盘回执。</p>
+      </article>
+
+      <article class="arch-card">
+        <span class="card-idx mono">04 · MEDIA PIPELINE</span>
+        <h3>本机离线媒体解码缓存</h3>
+        <p>图片与表情资源在本机完成格式识别与转码预览（配 LRU 内存缓存），不依赖外部图像中转服务，也不向外部仓库分发私人媒体文件。</p>
+      </article>
+    </section>
+
+    <section class="boundary-card">
+      <span class="mono boundary-tag">PRIVATE SOURCE NOTICE</span>
+      <p>
+        WxDesk 核心 Go/Python 源码与本机二进制产物不公开分发。本页面仅作为公开技术架构展示与纯前端 JSON-RPC 2.0 交互沙盒，
+        不包含任何真实联系人、群聊名称、密钥或数据库内容。
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="../">← 返回 THZH GitHub Pages 统一门户</a>
+      <span class="mono">WxDesk Showcase · Synthetic JSON-RPC Sandbox · Zero CDN</span>
+    </div>
+  </footer>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite" hidden>已复制到剪贴板</div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

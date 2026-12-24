@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THZH · GitHub Pages 统一门户矩阵</title>
+  <meta name="description" content="Thomas / THZH 的统一 GitHub Pages 卫星门户：索引 11 个工程与创作项目官网，内置 AI-Voice-Studio、WxDesk、Dialog Insight 与 1844 手稿演讲站四个同域子门户。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b111c'/%3E%3Cpath d='M8 10h16M16 10v13' stroke='%23f3f5f8' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='22' r='2.6' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="orbital-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand" aria-label="THZH Pages Hub 首页">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+            <path d="M4 6.5h16M12 6.5v11.5" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+            <circle cx="18.5" cy="17.5" r="2" fill="var(--accent)" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">THZH<span class="brand-slash"> // </span>PAGES</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="快捷入口">
+        <span class="nav-pill" title="GitHub Pages 静态卫星矩阵">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="mono">11 PORTALS · 4 SUB-SITES</span>
+        </span>
+        <a class="bridge-btn" href="https://profile.thomasthzh.top/" target="_blank" rel="noopener noreferrer">
+          <span>profile.thomasthzh.top</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-tag mono">SATELLITE INDEX · OBSIDIAN EDITION</span>
+        <span class="eyebrow-sep" aria-hidden="true">/</span>
+        <span class="eyebrow-meta">零外部 CDN · 纯静态相对路径</span>
+      </div>
+
+      <h1 id="hero-title" class="hero-title">
+        十一座工程官网，<br />
+        <span class="hero-title-dim">统一收束于单一静态星轨。</span>
+      </h1>
+
+      <p class="hero-lead">
+        面向开源桌面工具、浏览器协作插件、本地 AI 工作室与公开演讲的集中展示矩阵。
+        本页作为 <strong>thomasthzh.github.io</strong> 根门户，直连 5 个独立 GitHub Pages 站点、
+        4 个同域交互式子门户与 2 个开源仓库入口，并与主站
+        <a class="inline-link" href="https://profile.thomasthzh.top/" target="_blank" rel="noopener noreferrer">profile.thomasthzh.top</a>
+        互通。
+      </p>
+
+      <div class="telemetry-strip" role="region" aria-label="站点实时统计">
+        <div class="telemetry-cell">
+          <span class="telemetry-num mono" id="stat-total">11</span>
+          <span class="telemetry-label">索引项目门户</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-num mono">9</span>
+          <span class="telemetry-label">可直访在线站点</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-num mono">4</span>
+          <span class="telemetry-label">本仓库原生子门户</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-num mono">0</span>
+          <span class="telemetry-label">外部 CDN / 追踪脚本</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subportal-spotlight" aria-label="本仓库内置交互子门户">
+      <div class="section-bar">
+        <h2 class="section-title">同域交互式子门户 <span class="mono section-count">04</span></h2>
+        <span class="section-note">零私有源码 · 纯前端实时合成演示</span>
+      </div>
+      <div class="spotlight-grid">
+        <a class="spot-card spot-voice" href="./ai-voice-studio/">
+          <div class="spot-head">
+            <img class="spot-icon" src="./ai-voice-studio/assets/studio_icon.svg" alt="AI-Voice-Studio 图标" />
+            <span class="spot-path mono">./ai-voice-studio/</span>
+          </div>
+          <h3>AI-Voice-Studio · 永雏爱丽丝</h3>
+          <p>Porcelain × Obsidian 声学控制台：实时谐波波形、Pitch/Formant 调节、GPU Broker 单卡互斥锁与 VB-Cable 信号链。</p>
+          <div class="spot-foot">
+            <span class="status-chip status-sub">子门户 · LIVE</span>
+            <span class="spot-go">进入控制台 →</span>
+          </div>
+        </a>
+
+        <a class="spot-card spot-wx" href="./wx-desk/">
+          <div class="spot-head">
+            <img class="spot-icon spot-icon-round" src="./wx-desk/assets/wxdesk-256.png" alt="WxDesk 图标" />
+            <span class="spot-path mono">./wx-desk/</span>
+          </div>
+          <h3>WxDesk · 桌面协同与 MCP</h3>
+          <p>本地 JSON-RPC 2.0 MCP 检视器：覆盖 list_chats / get_context / compose_draft / health_check 与人工审核门控。</p>
+          <div class="spot-foot">
+            <span class="status-chip status-sub">子门户 · LIVE</span>
+            <span class="spot-go">检视 MCP →</span>
+          </div>
+        </a>
+
+        <a class="spot-card spot-dialog" href="./dialog-insight/">
+          <div class="spot-head">
+            <span class="spot-monogram monogram-amber mono" aria-hidden="true">DI</span>
+            <span class="spot-path mono">./dialog-insight/</span>
+          </div>
+          <h3>Dialog Insight · 对话洞察</h3>
+          <p>100% 合成演示数据工作台：多会话时间线、只读采集/云暂停切换、$6.00 日硬上限模拟与命名管道 CLI 片段。</p>
+          <div class="spot-foot">
+            <span class="status-chip status-sub">子门户 · LIVE</span>
+            <span class="spot-go">打开工作台 →</span>
+          </div>
+        </a>
+
+        <a class="spot-card spot-ppt" href="./ppt-site/">
+          <div class="spot-head">
+            <span class="spot-monogram monogram-vermilion mono" aria-hidden="true">18</span>
+            <span class="spot-path mono">./ppt-site/</span>
+          </div>
+          <h3>人类将才华埋葬在昨天</h3>
+          <p>重读《1844 手稿》：当智力脱离肉身。一体化思维导图与 13 页完整演示文稿，保留计时器、讲稿与全屏快捷键。</p>
+          <div class="spot-foot">
+            <span class="status-chip status-sub">子门户 · LIVE</span>
+            <span class="spot-go">开启演示 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="directory" aria-labelledby="directory-title">
+      <div class="directory-head">
+        <div>
+          <h2 id="directory-title" class="section-title">
+            全部门户索引 <span class="mono section-count" id="visible-count">11</span>
+          </h2>
+          <p class="section-note">按领域筛选或输入关键词实时检索，按 <kbd>/</kbd> 快速聚焦搜索框</p>
+        </div>
+
+        <div class="view-toggle" role="group" aria-label="视图切换">
+          <button type="button" class="view-btn is-active" data-view="grid" aria-pressed="true">卡片</button>
+          <button type="button" class="view-btn" data-view="list" aria-pressed="false">清单</button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-pills" id="filter-pills" role="tablist" aria-label="按领域筛选">
+          <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">全部 <span class="pill-count mono">11</span></button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="desktop">桌面原生 <span class="pill-count mono">3</span></button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="collab">协作与网络 <span class="pill-count mono">3</span></button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="ai">AI 与本地工作室 <span class="pill-count mono">3</span></button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="talk">演讲与商业 <span class="pill-count mono">2</span></button>
+        </div>
+
+        <label class="search-box" for="portal-search">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6" />
+            <path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <input id="portal-search" type="search" placeholder="搜索项目名、技术栈或路径…" autocomplete="off" spellcheck="false" />
+          <kbd class="search-kbd">/</kbd>
+        </label>
+      </div>
+
+      <div class="portal-grid" id="portal-grid" aria-live="polite"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="mono">NO MATCHING PORTAL</p>
+        <p class="empty-desc">没有匹配当前筛选条件与关键词的项目。</p>
+        <button type="button" class="reset-btn" id="reset-filter-btn">重置筛选</button>
+      </div>
+    </section>
+
+    <section class="bridge-banner" aria-label="主站互通与隐私说明">
+      <div class="bridge-copy">
+        <span class="mono bridge-kicker">BOUNDARY &amp; MAIN HUB</span>
+        <h2>需要完整个人履历、集群架构与更多开源仓库？</h2>
+        <p>
+          本仓库严格遵守公开展示边界：不分发 <code>AI-Voice-Studio</code>、<code>WxDesk</code> 或
+          <code>Dialog Insight</code> 的私有源码、模型权重、真实会话或个人截图。
+          所有本地工作室子门户均采用纯前端合成数据实现可交互原理演示。
+        </p>
+      </div>
+      <div class="bridge-actions">
+        <a class="cta-primary" href="https://profile.thomasthzh.top/" target="_blank" rel="noopener noreferrer">
+          前往 profile.thomasthzh.top <span>↗</span>
+        </a>
+        <a class="cta-ghost" href="https://github.com/thomasthzh" target="_blank" rel="noopener noreferrer">
+          GitHub 主页 <span>↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="mono">thomasthzh.github.io · Static Architecture · Relative Paths</span>
+      <div class="footer-links">
+        <a href="./ai-voice-studio/">AI-Voice-Studio</a>
+        <a href="./wx-desk/">WxDesk</a>
+        <a href="./dialog-insight/">Dialog Insight</a>
+        <a href="./ppt-site/">1844 手稿</a>
+        <a href="https://profile.thomasthzh.top/" target="_blank" rel="noopener noreferrer">主站 ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

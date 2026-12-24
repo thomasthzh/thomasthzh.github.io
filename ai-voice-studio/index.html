@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Voice-Studio · 永雏爱丽丝 | 本地 GPU 声学控制台</title>
+  <meta name="description" content="AI-Voice-Studio（永雏爱丽丝）公开架构演示页：交互式声学谐波控制台、RVC Zero-Gradio / Genie-TTS 切换、GPU Broker 单卡显存互斥锁与 VB-Cable 信号链。" />
+  <link rel="icon" type="image/svg+xml" href="./assets/studio_icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="hub-back" href="../">← 全部官网</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <div class="brand">
+          <img class="brand-icon" src="./assets/studio_icon.svg" alt="AI-Voice-Studio 图标" />
+          <span>AI-Voice-Studio</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="private-pill mono">Private Source · Windows Local GPU Studio</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="kicker mono">ACOUSTIC CONSOLE · PORCELAIN × OBSIDIAN</span>
+        <h1>永雏爱丽丝<br /><span class="accent-grad">本地实时语音工作室</span></h1>
+        <p class="lead">
+          将打字配音、录音变声、实时麦克风与音效素材整合于单一 Windows 桌面入口。
+          桌面外壳、资源仲裁与音频路由采用 Python 编排，引擎底座对接 <strong>Applio (RVC)</strong> 与
+          <strong>Genie-TTS (CPU ONNX)</strong>，通过 <strong>VB-Cable</strong> 输出至虚拟麦。
+        </p>
+        <div class="hero-chips">
+          <span class="chip mono">Windows x64</span>
+          <span class="chip mono">Python 3.12</span>
+          <span class="chip mono">CUDA 12.8 / ONNX</span>
+          <span class="chip mono">Zero-Gradio Worker</span>
+        </div>
+      </div>
+
+      <div class="hero-emblem">
+        <div class="porcelain-plaque">
+          <img src="./assets/studio_icon.png" alt="头戴青色光环的天童爱丽丝与飞行护目镜图标" />
+          <div class="plaque-meta">
+            <span class="mono plaque-id">STUDIO BUILD // LOCAL ONLY</span>
+            <span class="plaque-note">模型权重、检索索引与个人声线留在本机，不随仓库分发。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="console-card" aria-label="交互式声学控制台">
+      <div class="console-header">
+        <div class="mode-switch" role="tablist" aria-label="推理模式切换">
+          <button type="button" class="mode-btn is-active" id="mode-rvc" role="tab" aria-selected="true" data-mode="rvc">
+            <span class="mode-dot"></span>RVC Zero-Gradio
+          </button>
+          <button type="button" class="mode-btn" id="mode-genie" role="tab" aria-selected="false" data-mode="genie">
+            <span class="mode-dot"></span>Genie-TTS
+          </button>
+        </div>
+
+        <div class="console-actions">
+          <button type="button" class="ctrl-btn" id="toggle-anim">暂停波形</button>
+          <button type="button" class="ctrl-btn ctrl-tone" id="toggle-tone">Web Audio 试音: 关</button>
+        </div>
+      </div>
+
+      <div class="scope-wrap">
+        <div class="scope-hud mono">
+          <span id="hud-engine">ENGINE: RVC Zero-Gradio (CUDA Worker)</span>
+          <span id="hud-pitch">PITCH: +0 st (×1.000)</span>
+          <span id="hud-gain">GAIN: +0.0 dB · FORMANT: 0.0</span>
+          <span id="hud-lat">EST. HOP: ~165 ms</span>
+        </div>
+        <canvas id="wave-canvas" width="960" height="240" aria-label="实时谐波波形示波器"></canvas>
+        <div class="scope-legend mono">
+          <span><i class="leg-in"></i>Input Mic / Source</span>
+          <span><i class="leg-out"></i>Processed Harmonic Out</span>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="pitch-slider">Pitch Shift (音高偏移)</label>
+            <output id="pitch-out" class="mono">+0 st</output>
+          </div>
+          <input id="pitch-slider" type="range" min="-12" max="12" step="1" value="0" />
+          <div class="slider-scale mono"><span>-12 st</span><span>0</span><span>+12 st</span></div>
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="formant-slider">Formant Shift (共振峰塑形)</label>
+            <output id="formant-out" class="mono">0.0</output>
+          </div>
+          <input id="formant-slider" type="range" min="-3" max="3" step="0.1" value="0" />
+          <div class="slider-scale mono"><span>-3.0 (厚重)</span><span>0.0</span><span>+3.0 (清亮)</span></div>
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="gain-slider">Output Gain (监听增益)</label>
+            <output id="gain-out" class="mono">+0.0 dB</output>
+          </div>
+          <input id="gain-slider" type="range" min="-6" max="6" step="0.5" value="0" />
+          <div class="slider-scale mono"><span>-6.0 dB</span><span>0.0 dB</span><span>+6.0 dB</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <!-- GPU Broker Mutex Gauge -->
+      <article class="panel broker-panel" aria-labelledby="broker-title">
+        <div class="panel-head">
+          <div>
+            <span class="kicker mono">SINGLE-CARD ARBITRATION</span>
+            <h2 id="broker-title">GPU Broker 显存互斥锁</h2>
+          </div>
+          <span class="lock-badge mono" id="lock-badge">MUTEX: LOCKED</span>
+        </div>
+
+        <p class="panel-desc">
+          单张消费级显卡同时运行实时 RVC 与 Applio 训练极易触发 OOM。<code>gpu_broker</code>
+          强制以互斥租约串行化 GPU 任务；切换到 CPU ONNX 路径时自动释放显存。
+        </p>
+
+        <div class="vram-meter" role="meter" aria-valuemin="0" aria-valuemax="12" aria-valuenow="4.6" id="vram-meter">
+          <div class="vram-labels mono">
+            <span id="vram-owner">OWNER: rvc_worker</span>
+            <span id="vram-usage">4.6 / 12.0 GB (38%)</span>
+          </div>
+          <div class="vram-track">
+            <div class="vram-fill" id="vram-fill" style="width: 38%"></div>
+          </div>
+          <div class="vram-ticks mono">
+            <span>0 GB</span><span>4 GB</span><span>8 GB</span><span>12 GB</span>
+          </div>
+        </div>
+
+        <div class="lease-controls" role="group" aria-label="模拟 Broker 租约状态">
+          <button type="button" class="lease-btn is-active" data-lease="rvc">实时 RVC 独占</button>
+          <button type="button" class="lease-btn" data-lease="genie">Genie CPU 释放</button>
+          <button type="button" class="lease-btn" data-lease="train">Applio 训练挂起推理</button>
+        </div>
+
+        <div class="lease-log mono" id="lease-log" aria-live="polite">
+          [broker] lease=rvc_worker mutex=ACQUIRED queue=0 oom_guard=ON
+        </div>
+      </article>
+
+      <!-- Shortcuts & Boundary Card -->
+      <article class="panel porcelain-panel" aria-labelledby="shortcut-title">
+        <span class="kicker mono kicker-dark">OPERATOR SAFETY &amp; HOTKEYS</span>
+        <h2 id="shortcut-title">全局快捷键与严格边界</h2>
+        <p class="panel-desc-dark">
+          工作室仅负责把处理后的音频送入虚拟麦克风，<strong>不代替微信点击、按键或自动发送消息</strong>，
+          也不会擅自修改操作系统默认麦克风设备。
+        </p>
+
+        <div class="hotkey-list">
+          <div class="hotkey-row">
+            <kbd>Ctrl + Alt + F8</kbd>
+            <span>仅触发正在等待的手动任务，播完或取消后绝不重发</span>
+          </div>
+          <div class="hotkey-row">
+            <kbd>Ctrl + Alt + F9</kbd>
+            <span>立即停止当前播报并清空播放队列</span>
+          </div>
+          <div class="hotkey-row">
+            <kbd>Ctrl + Alt + Q</kbd>
+            <span>显示或隐藏桌面迷你控制条</span>
+          </div>
+        </div>
+
+        <div class="boundary-note mono">
+          PUBLIC SHOWCASE · 无权重 / 无录音 / 无私人配置分发
+        </div>
+      </article>
+    </section>
+
+    <!-- VB-Cable Signal Chain -->
+    <section class="panel chain-panel" aria-labelledby="chain-title">
+      <div class="panel-head">
+        <div>
+          <span class="kicker mono">AUDIO ROUTING TOPOLOGY</span>
+          <h2 id="chain-title">VB-Cable 信号链拓扑</h2>
+        </div>
+        <span class="mono chain-hint">点击节点查看架构职责</span>
+      </div>
+
+      <div class="chain-flow" role="list">
+        <button type="button" class="chain-node is-active" data-stage="mic">
+          <span class="node-idx mono">01</span>
+          <strong>Mic / Text</strong>
+          <span class="node-sub">物理麦 / 配音文本</span>
+        </button>
+        <span class="chain-arrow" aria-hidden="true">→</span>
+        <button type="button" class="chain-node" data-stage="broker">
+          <span class="node-idx mono">02</span>
+          <strong>GPU Broker</strong>
+          <span class="node-sub">单卡互斥锁仲裁</span>
+        </button>
+        <span class="chain-arrow" aria-hidden="true">→</span>
+        <button type="button" class="chain-node" data-stage="engine">
+          <span class="node-idx mono">03</span>
+          <strong>RVC / Genie-TTS</strong>
+          <span class="node-sub">变声与 ONNX 合成</span>
+        </button>
+        <span class="chain-arrow" aria-hidden="true">→</span>
+        <button type="button" class="chain-node" data-stage="cable">
+          <span class="node-idx mono">04</span>
+          <strong>Virtual Cable</strong>
+          <span class="node-sub">VB-CABLE 虚拟麦</span>
+        </button>
+        <span class="chain-arrow" aria-hidden="true">→</span>
+        <button type="button" class="chain-node" data-stage="sink">
+          <span class="node-idx mono">05</span>
+          <strong>WeChat / OBS</strong>
+          <span class="node-sub">按住说话 / 推流监听</span>
+        </button>
+      </div>
+
+      <div class="chain-detail" id="chain-detail" aria-live="polite">
+        <div class="chain-detail-tag mono" id="stage-tag">STAGE 01 · INPUT</div>
+        <p id="stage-desc">
+          物理麦克风采集或本地打字配音文本进入 <code>studio_hub</code>。日常试听可独立路由至物理耳机，不会改动系统默认输入设备。
+        </p>
+      </div>
+    </section>
+
+    <section class="panel arch-note" aria-label="公开仓库边界说明">
+      <h2>公开展示边界（Private Source）</h2>
+      <p>
+        本页面仅展示 <strong>AI-Voice-Studio</strong> 的交互式声学原理与公开架构说明，不包含私有源代码、角色模型权重、检索索引、参考干声或本机设备配置。
+        上游引擎来自 <code>Applio</code> 与 <code>Genie-TTS</code>，本机声卡路由依赖用户自行安装的 <code>VB-CABLE</code>。
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="../">← 返回 THZH GitHub Pages 统一门户</a>
+      <span class="mono">Pure Client-Side Canvas &amp; Web Audio Synthesis · Zero CDN</span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

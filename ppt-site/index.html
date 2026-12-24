@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人类将才华埋葬在昨天 · 重读《1844手稿》：当智力脱离肉身 — 周子越</title>
+  <link rel="stylesheet" href="onepage.css?v=20261203p" />
+</head>
+<body>
+  <canvas id="bg-stage-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle top-left backlink to THZH Pages Hub -->
+  <a href="../" class="hub-back" aria-label="返回全部官网">← 全部官网</a>
+
+  <!-- Minimal Floating Presenter Tools (top-right, never clips title) -->
+  <div class="float-tools">
+    <button class="bar-btn" id="timer-btn" title="点击开始/暂停计时，双击清零"><i class="rec-dot"></i><span id="timer-display">00:00</span></button>
+    <button class="bar-btn" id="notes-btn" title="快捷键 N">讲稿 N</button>
+    <button class="bar-btn" id="fs-btn" title="快捷键 F">全屏 F</button>
+  </div>
+
+  <!-- Unified Single-Viewport Mind Map Canvas -->
+  <main class="mindmap-page">
+
+    <section class="mindmap-canvas" aria-label="一体化思维导图">
+      <!-- Organic Curved SVG Mind-Map Branches -->
+      <svg class="map-lines" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <marker id="mm-dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5">
+            <circle cx="4" cy="4" r="3" fill="#181817" />
+          </marker>
+          <marker id="mm-dot-red" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5">
+            <circle cx="4" cy="4" r="3" fill="#c93b2b" />
+          </marker>
+        </defs>
+        <!-- Center (600, 310) -> 4 Quadrants (terminating cleanly in open margin before text) -->
+        <path d="M 520 272 C 492 238, 472 222, 444 210" class="branch-path" marker-end="url(#mm-dot)" />
+        <path d="M 680 272 C 708 238, 728 222, 756 210" class="branch-path" marker-end="url(#mm-dot)" />
+        <path d="M 520 348 C 492 382, 472 398, 444 410" class="branch-path" marker-end="url(#mm-dot)" />
+        <path d="M 680 348 C 708 382, 728 398, 756 410" class="branch-path is-red" marker-end="url(#mm-dot-red)" />
+        <!-- Subtle progression arcs 01 -> 02 -> 03 -> 04 -->
+        <path d="M 480 86 Q 600 56 720 86" class="flow-arc" />
+        <path d="M 480 534 Q 600 564 720 534" class="flow-arc is-red" />
+      </svg>
+
+      <!-- CENTER HUB -->
+      <header class="center-hub">
+        <span class="hub-kicker">重读《1844 手稿》 · 周子越</span>
+        <h1>人类将才华<br/><span class="ink-red">埋葬在昨天</span></h1>
+        <p class="hub-sub">当智力脱离肉身</p>
+      </header>
+
+      <!-- BRANCH 01 (Top-Left) -->
+      <article class="node node-tl" data-zoom-img="photos/art-02-alienation.jpg" data-zoom-title="01 · 异化：形而上学的小瑕疵与主客体倒置">
+        <div class="node-art"><img src="photos/art-02-alienation.jpg" alt="主客体倒置插画" /></div>
+        <div class="node-text">
+          <div class="n-head"><span class="p-num">01</span><h2>异化 · 主客体倒置</h2></div>
+          <ul class="n-list">
+            <li>1844 类本质（小瑕疵）→ 1845 <em>一切社会关系总和</em></li>
+            <li>造物脱离控制，反向奴役创造者</li>
+            <li class="mini-chips"><span>产品</span><span>过程</span><span>本质</span><span>人际内卷</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- BRANCH 02 (Top-Right) -->
+      <article class="node node-tr" data-zoom-img="photos/art-03-hammer-minecart.jpg" data-zoom-title="02 · 为何反对异化：锤子 vs 矿镐">
+        <div class="node-text">
+          <div class="n-head"><span class="p-num">02</span><h2>锤子 vs 矿镐</h2></div>
+          <ul class="n-list">
+            <li><b class="ink-blue">锤子：</b>随时挥舞、随时放下（自主权）</li>
+            <li><b class="ink-red">矿镐：</b>放不下，停即失生存（剥夺容错率）</li>
+            <li>反对服务于我的工具反过来威胁生存</li>
+          </ul>
+        </div>
+        <div class="node-art"><img src="photos/art-03-hammer-minecart.jpg" alt="锤子与矿车矿镐插画" /></div>
+      </article>
+
+      <!-- BRANCH 03 (Bottom-Left) -->
+      <article class="node node-bl" data-zoom-img="photos/art-04-dead-labor.jpg?v=20261203h" data-zoom-title="03 · 私有财产、个人占有与过去支配现在">
+        <div class="node-art"><img src="photos/art-04-dead-labor.jpg?v=20261203h" alt="死劳动底座插画" /></div>
+        <div class="node-text">
+          <div class="n-head"><span class="p-num">03</span><h2>过去支配现在</h2></div>
+          <ul class="n-list">
+            <li>共产主义 ≠ 平均主义（保留个人占有）</li>
+            <li>如人造上帝，私有财产是异化劳动的结果</li>
+            <li><b class="ink-red">死劳动底座：</b>厂房 / 机器 / 平台 / 算力集群</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- BRANCH 04 (Bottom-Right) -->
+      <article class="node node-br" data-zoom-img="photos/art-05-detached-mind.jpg" data-zoom-title="04 · 需求与货币的异化：当智力脱离肉身">
+        <div class="node-text">
+          <div class="n-head"><span class="p-num is-red">04</span><h2>当智力脱离肉身</h2></div>
+          <ul class="n-list">
+            <li><b class="ink-red">史上首次：</b>智力从劳动要素 → 资本要素</li>
+            <li>一生学识 = 给 AI 供火电的两吨煤？</li>
+            <li>货币颠倒现实 ⇄ 观念 · 白领 ≈ 劳动力 ≈ 柴油</li>
+          </ul>
+        </div>
+        <div class="node-art"><img src="photos/art-05-detached-mind.jpg" alt="智力脱离肉身插画" /></div>
+      </article>
+    </section>
+
+    <!-- Integrated Slim Bottom Dock: 05 Timeline + 6 Project Theaters + MC Ending -->
+    <footer class="map-dock">
+      <div class="dock-left">
+        <div class="dock-row">
+          <span class="p-num">05</span>
+          <span class="dock-lbl">我的这一年：</span>
+          <button class="text-chip" data-zoom-img="photos/mc-world.jpg" data-zoom-title="年初 · 搭起自己的 MC 服务器">年初 MC</button>
+          <i>→</i>
+          <button class="text-chip" data-zoom-img="photos/datahack-2026.jpg" data-zoom-title="三月 · CUHK DataHack 2026 本部黑客松">3月 黑客松</button>
+          <i>→</i>
+          <button class="text-chip" data-zoom-img="photos/alice-beads.jpg" data-zoom-title="五月 · 亲手拼的爱丽丝与管家 Agent">5月 爱丽丝</button>
+          <i>→</i>
+          <button class="text-chip" data-zoom-img="photos/server-build.jpg" data-zoom-title="六月 · 搓出属于自己的物理服务器">6月 服务器</button>
+          <i>→</i>
+          <button class="text-chip" data-zoom-img="photos/workstation.jpg" data-zoom-title="七月 · 帮老师做项目，得到自己的工位">7月 工位</button>
+        </div>
+        <div class="dock-row">
+          <span class="p-num is-red">作品</span>
+          <span class="dock-lbl">对抗贬值：</span>
+          <button class="proj-btn is-video" data-theater="webos">▶ WebOS</button>
+          <button class="proj-btn is-video" data-theater="syncaction">▶ SyncAction</button>
+          <button class="proj-btn is-video" data-theater="lightlaunchpad">▶ LightLaunchpad</button>
+          <button class="proj-btn" data-theater="nylon">尼龙 &amp; 爱丽丝</button>
+          <button class="proj-btn" data-theater="curling">地壶球</button>
+          <button class="proj-btn" data-theater="profile">主页 T 矩阵</button>
+        </div>
+      </div>
+
+      <button class="dock-end" data-zoom-img="photos/mc-ending.png" data-zoom-title="尾声 · 微信群「MC 的落幕」">
+        <span class="de-tag">尾声 · MC 的落幕 ↗</span>
+        <strong class="de-poem">曲终人不见，<span class="ink-blue">江上数峰青。</span></strong>
+      </button>
+    </footer>
+
+  </main>
+
+  <!-- In-Page Theater / Zoom Lightbox -->
+  <div class="modal-backdrop" id="theater-modal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <strong id="modal-title">作品现场</strong>
+          <a id="modal-link" href="#" target="_blank" rel="noopener" hidden>打开原站 ↗</a>
+        </div>
+        <button class="x-btn" id="modal-close" title="关闭（Esc）">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Speaker Notes Drawer (Press N) -->
+  <aside class="notes-drawer" id="notes-drawer" aria-hidden="true">
+    <div class="drawer-hd">
+      <strong>周子越 · 完整演讲提词（一页思维导图通讲）</strong>
+      <button class="x-btn" id="notes-close">×</button>
+    </div>
+    <div class="drawer-body" id="notes-body"></div>
+  </aside>
+
+  <script src="onepage.js?v=20261203o"></script>
+</body>
+</html>
